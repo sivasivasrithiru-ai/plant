@@ -1,0 +1,7 @@
+{
+  "name": "FloraHeal AI - Plant Disease Diagnostic",
+  "description": "A cutting-edge plant health diagnostic tool that uses Gemini AI to identify leaf diseases from photos, providing detailed causes, solutions, and historical context.",
+  "requestFramePermissions": [
+    "camera"
+  ]
+}

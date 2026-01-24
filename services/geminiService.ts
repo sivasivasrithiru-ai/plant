@@ -1,16 +1,18 @@
-
 import { GoogleGenAI, Type } from "@google/genai";
-import { DiseaseAnalysis } from "../types";
+import { DiseaseAnalysis } from "../types.ts";
 
-// Safety check for API Key access
 const getApiKey = () => {
-  return (window as any).process?.env?.API_KEY || process.env.API_KEY || "";
+  try {
+    return (window as any).process?.env?.API_KEY || (typeof process !== 'undefined' ? process.env.API_KEY : "");
+  } catch (e) {
+    return "";
+  }
 };
 
 export const analyzePlantImage = async (base64Image: string): Promise<DiseaseAnalysis> => {
   const key = getApiKey();
   if (!key) {
-    throw new Error("System configuration incomplete (API Key missing).");
+    throw new Error("API Key not found. Please ensure it is set in your environment.");
   }
 
   const ai = new GoogleGenAI({ apiKey: key });
@@ -67,7 +69,7 @@ export const analyzePlantImage = async (base64Image: string): Promise<DiseaseAna
   }
 };
 
-export const chatWithBotanist = async (history: { role: string; parts: { text: string }[] }[], newMessage: string) => {
+export const chatWithBotanist = async (history: any[], newMessage: string) => {
   const key = getApiKey();
   if (!key) return "System key not found.";
 

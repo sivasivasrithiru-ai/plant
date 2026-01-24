@@ -1,6 +1,5 @@
-
 import React from 'react';
-import { DiseaseAnalysis } from '../types';
+import { DiseaseAnalysis } from '../types.ts';
 
 interface AnalysisDisplayProps {
   analysis: DiseaseAnalysis;
@@ -9,6 +8,13 @@ interface AnalysisDisplayProps {
 }
 
 const AnalysisDisplay: React.FC<AnalysisDisplayProps> = ({ analysis, imageUrl, onReset }) => {
+  // Defensive helper to ensure content is renderable by React (not an object)
+  const safeText = (val: any) => {
+    if (val === null || val === undefined) return '';
+    if (typeof val === 'object') return JSON.stringify(val);
+    return String(val);
+  };
+
   return (
     <div className="max-w-4xl mx-auto p-4 md:p-8 space-y-8 animate-fadeIn">
       <div className="flex flex-col md:flex-row gap-8 items-start">
@@ -32,19 +38,19 @@ const AnalysisDisplay: React.FC<AnalysisDisplayProps> = ({ analysis, imageUrl, o
               <div>
                 <h3 className="text-green-600 font-bold uppercase tracking-wider text-sm">Diagnosis Results</h3>
                 <h1 className="text-3xl md:text-4xl font-extrabold text-slate-900 leading-tight">
-                  {analysis.diseaseName}
+                  {safeText(analysis.diseaseName)}
                 </h1>
-                <p className="text-slate-500 font-medium">Found on {analysis.plantName}</p>
+                <p className="text-slate-500 font-medium">Found on {safeText(analysis.plantName)}</p>
               </div>
               <div className="bg-green-100 text-green-700 px-4 py-2 rounded-full font-bold text-lg shadow-sm">
-                {analysis.confidence}
+                {safeText(analysis.confidence)}
               </div>
             </div>
 
             <div className="grid grid-cols-2 gap-4">
               <div className="bg-slate-50 p-4 rounded-2xl border border-slate-100">
                 <span className="block text-slate-400 text-xs uppercase font-bold mb-1">Disease Code</span>
-                <code className="text-indigo-600 font-mono font-bold text-lg">{analysis.diseaseCode}</code>
+                <code className="text-indigo-600 font-mono font-bold text-lg">{safeText(analysis.diseaseCode)}</code>
               </div>
               <div className="bg-slate-50 p-4 rounded-2xl border border-slate-100">
                 <span className="block text-slate-400 text-xs uppercase font-bold mb-1">Status</span>
@@ -60,7 +66,7 @@ const AnalysisDisplay: React.FC<AnalysisDisplayProps> = ({ analysis, imageUrl, o
                 <i className="fas fa-microscope text-green-500"></i> Cause & Reason
               </h4>
               <p className="text-slate-600 leading-relaxed text-sm md:text-base">
-                {analysis.reason}
+                {safeText(analysis.reason)}
               </p>
             </div>
           </div>
@@ -74,12 +80,12 @@ const AnalysisDisplay: React.FC<AnalysisDisplayProps> = ({ analysis, imageUrl, o
             <i className="fas fa-leaf"></i> Organic Solutions
           </h4>
           <ul className="space-y-3">
-            {analysis.solution.organic.map((item, i) => (
+            {Array.isArray(analysis.solution?.organic) ? analysis.solution.organic.map((item, i) => (
               <li key={i} className="flex items-start gap-3 text-sm text-slate-600">
                 <i className="fas fa-check-circle text-green-400 mt-0.5"></i>
-                {item}
+                {safeText(item)}
               </li>
-            ))}
+            )) : <li className="text-slate-400 italic">No recommendations available.</li>}
           </ul>
         </div>
 
@@ -88,12 +94,12 @@ const AnalysisDisplay: React.FC<AnalysisDisplayProps> = ({ analysis, imageUrl, o
             <i className="fas fa-vial"></i> Chemical Treatments
           </h4>
           <ul className="space-y-3">
-            {analysis.solution.chemical.map((item, i) => (
+            {Array.isArray(analysis.solution?.chemical) ? analysis.solution.chemical.map((item, i) => (
               <li key={i} className="flex items-start gap-3 text-sm text-slate-600">
                 <i className="fas fa-info-circle text-blue-400 mt-0.5"></i>
-                {item}
+                {safeText(item)}
               </li>
-            ))}
+            )) : <li className="text-slate-400 italic">No recommendations available.</li>}
           </ul>
         </div>
 
@@ -102,12 +108,12 @@ const AnalysisDisplay: React.FC<AnalysisDisplayProps> = ({ analysis, imageUrl, o
             <i className="fas fa-shield-alt"></i> Prevention
           </h4>
           <ul className="space-y-3">
-            {analysis.solution.prevention.map((item, i) => (
+            {Array.isArray(analysis.solution?.prevention) ? analysis.solution.prevention.map((item, i) => (
               <li key={i} className="flex items-start gap-3 text-sm text-slate-600">
                 <i className="fas fa-shield-virus text-amber-400 mt-0.5"></i>
-                {item}
+                {safeText(item)}
               </li>
-            ))}
+            )) : <li className="text-slate-400 italic">No recommendations available.</li>}
           </ul>
         </div>
       </div>
@@ -119,7 +125,7 @@ const AnalysisDisplay: React.FC<AnalysisDisplayProps> = ({ analysis, imageUrl, o
           <i className="fas fa-history text-indigo-300"></i> Historical Context
         </h4>
         <p className="text-indigo-100 leading-relaxed relative z-10 text-sm md:text-base italic">
-          "{analysis.history}"
+          "{safeText(analysis.history)}"
         </p>
       </div>
     </div>

@@ -1,10 +1,9 @@
-
 import React, { useState, useEffect } from 'react';
-import Camera from './components/Camera';
-import AnalysisDisplay from './components/AnalysisDisplay';
-import ChatAssistant from './components/ChatAssistant';
-import { analyzePlantImage } from './services/geminiService';
-import { DiseaseAnalysis, ScanRecord } from './types';
+import Camera from './components/Camera.tsx';
+import AnalysisDisplay from './components/AnalysisDisplay.tsx';
+import ChatAssistant from './components/ChatAssistant.tsx';
+import { analyzePlantImage } from './services/geminiService.ts';
+import { DiseaseAnalysis, ScanRecord } from './types.ts';
 
 const App: React.FC = () => {
   const [view, setView] = useState<'home' | 'scanning' | 'results' | 'chat' | 'history'>('home');
@@ -15,12 +14,18 @@ const App: React.FC = () => {
 
   useEffect(() => {
     const saved = localStorage.getItem('plant_scan_history');
-    if (saved) setScanHistory(JSON.parse(saved));
+    if (saved) {
+      try {
+        setScanHistory(JSON.parse(saved));
+      } catch (e) {
+        console.error("Failed to parse history", e);
+      }
+    }
   }, []);
 
   const saveToHistory = (analysis: DiseaseAnalysis, imageUrl: string) => {
     const newRecord: ScanRecord = {
-      id: Math.random().toString(36).substr(2, 9),
+      id: Math.random().toString(36).substring(2, 11),
       timestamp: Date.now(),
       imageUrl: `data:image/jpeg;base64,${imageUrl}`,
       analysis
@@ -52,7 +57,8 @@ const App: React.FC = () => {
     if (file) {
       const reader = new FileReader();
       reader.onloadend = () => {
-        const base64 = (reader.result as string).split(',')[1];
+        const resultString = reader.result as string;
+        const base64 = resultString.split(',')[1];
         handleCapture(base64);
       };
       reader.readAsDataURL(file);
@@ -63,11 +69,11 @@ const App: React.FC = () => {
     <div className="min-h-screen pb-24">
       {/* Header */}
       <nav className="bg-white/80 backdrop-blur-md sticky top-0 z-40 border-b border-slate-100 px-6 py-4 flex items-center justify-between">
-        <div className="flex items-center gap-2" onClick={() => setView('home')}>
+        <div className="flex items-center gap-2 cursor-pointer" onClick={() => setView('home')}>
           <div className="bg-green-600 w-8 h-8 rounded-lg flex items-center justify-center text-white">
             <i className="fas fa-seedling"></i>
           </div>
-          <span className="text-xl font-bold tracking-tight text-slate-800 cursor-pointer">FloraHeal <span className="text-green-600">AI</span></span>
+          <span className="text-xl font-bold tracking-tight text-slate-800">FloraHeal <span className="text-green-600">AI</span></span>
         </div>
         <div className="flex items-center gap-4">
            <button 
@@ -195,11 +201,11 @@ const App: React.FC = () => {
                     className="flex bg-white p-3 rounded-2xl border border-slate-100 shadow-sm hover:shadow-md cursor-pointer transition items-center gap-4"
                   >
                     <img src={item.imageUrl} className="w-20 h-20 rounded-xl object-cover" alt="History" />
-                    <div>
-                      <h4 className="font-bold text-slate-800">{item.analysis.diseaseName}</h4>
-                      <p className="text-xs text-slate-400">{item.analysis.plantName} • {new Date(item.timestamp).toLocaleDateString()}</p>
+                    <div className="flex-1 overflow-hidden">
+                      <h4 className="font-bold text-slate-800 truncate">{typeof item.analysis.diseaseName === 'string' ? item.analysis.diseaseName : 'Unknown Disease'}</h4>
+                      <p className="text-xs text-slate-400 truncate">{typeof item.analysis.plantName === 'string' ? item.analysis.plantName : 'Unknown Plant'} • {new Date(item.timestamp).toLocaleDateString()}</p>
                       <span className="text-[10px] mt-1 inline-block px-2 py-0.5 bg-green-100 text-green-700 rounded-full font-bold">
-                        {item.analysis.confidence} Conf.
+                        {typeof item.analysis.confidence === 'string' ? item.analysis.confidence : 'N/A'} Conf.
                       </span>
                     </div>
                   </div>

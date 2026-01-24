@@ -4,7 +4,7 @@ import { ChatMessage } from '../types.ts';
 
 const ChatAssistant: React.FC = () => {
   const [messages, setMessages] = useState<ChatMessage[]>([
-    { role: 'model', text: 'Hello! I am FloraHeal Assistant. Ask me anything about plant care, diseases, or soil management.', timestamp: Date.now() }
+    { role: 'model', text: 'Hello! I am your FloraHeal Botanical Assistant. How can I help you care for your plants today?', timestamp: Date.now() }
   ]);
   const [input, setInput] = useState('');
   const [isLoading, setIsLoading] = useState(false);
@@ -25,46 +25,55 @@ const ChatAssistant: React.FC = () => {
     setIsLoading(true);
 
     try {
-      // Create simple history structure for API
       const history = messages.map(m => ({
         role: m.role,
         parts: [{ text: m.text }]
       }));
       
       const response = await chatWithBotanist(history, input);
-      setMessages(prev => [...prev, { role: 'model', text: response || "I'm sorry, I couldn't process that.", timestamp: Date.now() }]);
+      setMessages(prev => [...prev, { role: 'model', text: response || "I'm sorry, I couldn't reach the archives.", timestamp: Date.now() }]);
     } catch (error) {
       console.error(error);
-      setMessages(prev => [...prev, { role: 'model', text: "Error: Could not reach the botanist brain. Check your connection.", timestamp: Date.now() }]);
+      setMessages(prev => [...prev, { role: 'model', text: "Error connecting to botanical brain. Please check your network.", timestamp: Date.now() }]);
     } finally {
       setIsLoading(false);
     }
   };
 
   return (
-    <div className="flex flex-col h-[600px] bg-white rounded-3xl shadow-xl overflow-hidden border border-slate-100 max-w-2xl mx-auto">
-      <div className="bg-green-600 p-4 text-white flex items-center justify-between">
-        <div className="flex items-center gap-3">
-          <div className="w-10 h-10 bg-white/20 rounded-full flex items-center justify-center">
-            <i className="fas fa-user-doctor"></i>
+    <div className="flex flex-col h-[650px] bg-white rounded-[2.5rem] shadow-2xl overflow-hidden border border-slate-100 max-w-2xl mx-auto flex-1">
+      <div className="bg-emerald-950 p-6 text-white flex items-center justify-between border-b border-emerald-900 shadow-lg">
+        <div className="flex items-center gap-4">
+          <div className="relative">
+            <div className="w-12 h-12 bg-emerald-600 rounded-2xl flex items-center justify-center shadow-lg">
+              <i className="fas fa-user-doctor text-xl"></i>
+            </div>
+            <div className="absolute -bottom-1 -right-1 w-4 h-4 bg-emerald-400 border-4 border-emerald-950 rounded-full"></div>
           </div>
           <div>
-            <h3 className="font-bold">FloraHeal AI Botanist</h3>
-            <span className="text-xs text-green-200">Always available</span>
+            <h3 className="font-black text-lg">Dr. Flora AI</h3>
+            <span className="text-[10px] font-bold text-emerald-400 uppercase tracking-widest">Master Botanist</span>
           </div>
+        </div>
+        <div className="flex items-center gap-2">
+           <button className="w-8 h-8 rounded-lg hover:bg-emerald-900 flex items-center justify-center text-emerald-400 transition-colors">
+              <i className="fas fa-ellipsis-vertical"></i>
+           </button>
         </div>
       </div>
 
-      <div ref={scrollRef} className="flex-1 overflow-y-auto p-4 space-y-4 bg-slate-50">
+      <div ref={scrollRef} className="flex-1 overflow-y-auto p-6 space-y-6 bg-slate-50/50">
         {messages.map((msg, idx) => (
           <div key={idx} className={`flex ${msg.role === 'user' ? 'justify-end' : 'justify-start'}`}>
-            <div className={`max-w-[85%] p-4 rounded-2xl ${
-              msg.role === 'user' 
-                ? 'bg-green-600 text-white rounded-tr-none shadow-md' 
-                : 'bg-white text-slate-800 rounded-tl-none shadow-sm border border-slate-200'
-            }`}>
-              <p className="text-sm whitespace-pre-wrap">{msg.text}</p>
-              <span className="text-[10px] opacity-60 mt-1 block">
+            <div className={`max-w-[85%] flex flex-col ${msg.role === 'user' ? 'items-end' : 'items-start'}`}>
+               <div className={`p-5 rounded-3xl shadow-sm ${
+                msg.role === 'user' 
+                  ? 'bg-emerald-600 text-white rounded-tr-none' 
+                  : 'bg-white text-emerald-950 rounded-tl-none border border-emerald-50'
+              }`}>
+                <p className="text-sm font-medium leading-relaxed whitespace-pre-wrap">{msg.text}</p>
+              </div>
+              <span className="text-[10px] font-black text-slate-300 mt-2 px-1">
                 {new Date(msg.timestamp).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
               </span>
             </div>
@@ -72,33 +81,35 @@ const ChatAssistant: React.FC = () => {
         ))}
         {isLoading && (
           <div className="flex justify-start">
-            <div className="bg-white p-4 rounded-2xl rounded-tl-none shadow-sm border border-slate-200">
-              <div className="flex gap-1">
-                <div className="w-2 h-2 bg-slate-300 rounded-full animate-bounce"></div>
-                <div className="w-2 h-2 bg-slate-300 rounded-full animate-bounce delay-100"></div>
-                <div className="w-2 h-2 bg-slate-300 rounded-full animate-bounce delay-200"></div>
+            <div className="bg-white p-5 rounded-3xl rounded-tl-none border border-emerald-50 shadow-sm">
+              <div className="flex gap-1.5">
+                <div className="w-2 h-2 bg-emerald-200 rounded-full animate-bounce"></div>
+                <div className="w-2 h-2 bg-emerald-300 rounded-full animate-bounce delay-150"></div>
+                <div className="w-2 h-2 bg-emerald-400 rounded-full animate-bounce delay-300"></div>
               </div>
             </div>
           </div>
         )}
       </div>
 
-      <div className="p-4 bg-white border-t border-slate-100 flex gap-2">
-        <input 
-          type="text" 
-          value={input}
-          onChange={(e) => setInput(e.target.value)}
-          onKeyDown={(e) => e.key === 'Enter' && handleSend()}
-          placeholder="Ask about fertilizer, pests, or seasons..."
-          className="flex-1 bg-slate-50 border border-slate-200 rounded-xl px-4 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-green-500/50"
-        />
-        <button 
-          onClick={handleSend}
-          disabled={isLoading}
-          className="bg-green-600 text-white w-10 h-10 rounded-xl flex items-center justify-center hover:bg-green-700 transition"
-        >
-          <i className="fas fa-paper-plane"></i>
-        </button>
+      <div className="p-6 bg-white border-t border-slate-50">
+        <div className="relative group">
+          <input 
+            type="text" 
+            value={input}
+            onChange={(e) => setInput(e.target.value)}
+            onKeyDown={(e) => e.key === 'Enter' && handleSend()}
+            placeholder="Describe your plant symptoms..."
+            className="w-full bg-slate-50 border-2 border-slate-50 rounded-2xl pl-6 pr-14 py-4 text-sm font-bold text-emerald-950 focus:outline-none focus:border-emerald-100 transition-all placeholder:text-slate-300 shadow-inner"
+          />
+          <button 
+            onClick={handleSend}
+            disabled={isLoading || !input.trim()}
+            className="absolute right-2 top-2 bottom-2 w-10 h-10 bg-emerald-950 text-white rounded-xl flex items-center justify-center hover:bg-emerald-800 disabled:opacity-30 disabled:hover:bg-emerald-950 transition-all shadow-lg active:scale-90"
+          >
+            <i className="fas fa-paper-plane text-sm"></i>
+          </button>
+        </div>
       </div>
     </div>
   );

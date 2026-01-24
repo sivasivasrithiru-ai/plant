@@ -47,7 +47,7 @@ const App: React.FC = () => {
       setView('results');
     } catch (err) {
       console.error(err);
-      alert("Failed to analyze image. Please try again.");
+      alert("Analysis failed. Please try a clearer photo.");
       setView('home');
     }
   };
@@ -66,84 +66,91 @@ const App: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen pb-24">
+    <div className="min-h-screen pb-32">
       {/* Header */}
-      <nav className="bg-white/80 backdrop-blur-md sticky top-0 z-40 border-b border-slate-100 px-6 py-4 flex items-center justify-between">
-        <div className="flex items-center gap-2 cursor-pointer" onClick={() => setView('home')}>
-          <div className="bg-green-600 w-8 h-8 rounded-lg flex items-center justify-center text-white">
-            <i className="fas fa-seedling"></i>
+      <nav className="bg-white/70 backdrop-blur-xl sticky top-0 z-40 border-b border-emerald-50/50 px-6 py-4 flex items-center justify-between">
+        <div className="flex items-center gap-3 cursor-pointer group" onClick={() => setView('home')}>
+          <div className="bg-emerald-900 w-10 h-10 rounded-xl flex items-center justify-center text-white shadow-lg shadow-emerald-900/20 group-hover:rotate-12 transition-transform">
+            <i className="fas fa-leaf"></i>
           </div>
-          <span className="text-xl font-bold tracking-tight text-slate-800">FloraHeal <span className="text-green-600">AI</span></span>
+          <span className="text-xl font-extrabold tracking-tight text-emerald-950">FloraHeal <span className="text-emerald-500 font-medium">AI</span></span>
         </div>
-        <div className="flex items-center gap-4">
+        <div className="flex items-center gap-2">
            <button 
             onClick={() => setView('chat')}
-            className={`p-2 rounded-full transition ${view === 'chat' ? 'bg-green-100 text-green-700' : 'text-slate-400 hover:text-green-600'}`}
+            className={`w-10 h-10 rounded-xl flex items-center justify-center transition-all ${view === 'chat' ? 'bg-emerald-100 text-emerald-800' : 'text-slate-400 hover:bg-emerald-50 hover:text-emerald-600'}`}
           >
-            <i className="fas fa-message"></i>
+            <i className="fas fa-comment-alt-medical"></i>
           </button>
           <button 
             onClick={() => setView('history')}
-            className={`p-2 rounded-full transition ${view === 'history' ? 'bg-green-100 text-green-700' : 'text-slate-400 hover:text-green-600'}`}
+            className={`w-10 h-10 rounded-xl flex items-center justify-center transition-all ${view === 'history' ? 'bg-emerald-100 text-emerald-800' : 'text-slate-400 hover:bg-emerald-50 hover:text-emerald-600'}`}
           >
-            <i className="fas fa-history"></i>
+            <i className="fas fa-clock-rotate-left"></i>
           </button>
         </div>
       </nav>
 
-      <main className="container mx-auto px-4 py-8">
+      <main className="container mx-auto px-6 py-12 max-w-5xl">
         {view === 'home' && (
-          <div className="max-w-4xl mx-auto space-y-12 animate-fadeIn">
-            <div className="text-center space-y-4">
-              <h1 className="text-4xl md:text-6xl font-extrabold text-slate-900 tracking-tight">
-                Identify Plant Diseases <br/> 
-                <span className="text-transparent bg-clip-text bg-gradient-to-r from-green-600 to-emerald-500">In Seconds</span>
+          <div className="space-y-16 animate-fadeIn">
+            <div className="text-center space-y-6 max-w-2xl mx-auto">
+              <span className="inline-block px-4 py-1.5 bg-emerald-100 text-emerald-800 text-xs font-bold uppercase tracking-widest rounded-full">AI-Powered Greenhouse Expert</span>
+              <h1 className="text-5xl md:text-7xl font-extrabold text-emerald-950 tracking-tight leading-[1.1]">
+                Nurture your <br/> 
+                <span className="text-transparent bg-clip-text bg-gradient-to-r from-emerald-600 to-teal-500">Nature</span>
               </h1>
-              <p className="text-slate-500 text-lg max-w-xl mx-auto">
-                Advanced AI vision to keep your garden healthy. Upload a photo or take a picture of a leaf to get instant diagnostics.
+              <p className="text-slate-500 text-lg md:text-xl font-medium leading-relaxed">
+                FloraHeal AI identifies leaf pathogens instantly. Get expert treatment guides and prevent future outbreaks in one tap.
               </p>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
               <button 
                 onClick={() => setIsCameraOpen(true)}
-                className="group relative overflow-hidden bg-white p-8 rounded-3xl shadow-xl border border-slate-100 flex flex-col items-center justify-center gap-6 hover:shadow-2xl hover:-translate-y-1 transition-all duration-300"
+                className="group relative overflow-hidden bg-white p-10 rounded-[2.5rem] shadow-xl border border-emerald-50 flex flex-col items-center justify-center gap-8 hover:shadow-emerald-900/5 hover:-translate-y-2 transition-all duration-500"
               >
-                <div className="w-20 h-20 bg-green-100 text-green-600 rounded-full flex items-center justify-center text-3xl group-hover:scale-110 transition-transform">
+                <div className="w-24 h-24 bg-emerald-950 text-white rounded-3xl flex items-center justify-center text-4xl shadow-2xl group-hover:scale-110 transition-transform duration-500">
                   <i className="fas fa-camera"></i>
                 </div>
                 <div className="text-center">
-                  <h3 className="text-xl font-bold text-slate-800">Use Camera</h3>
-                  <p className="text-slate-400 text-sm mt-1">Real-time disease detection</p>
+                  <h3 className="text-2xl font-extrabold text-emerald-950">Live Diagnosis</h3>
+                  <p className="text-slate-400 font-medium mt-2">Scan your plants in real-time</p>
                 </div>
-                <div className="absolute inset-0 bg-green-600/5 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                <div className="absolute top-0 right-0 p-4 opacity-10">
+                  <i className="fas fa-microscope text-7xl text-emerald-950"></i>
+                </div>
               </button>
 
-              <label className="group relative cursor-pointer overflow-hidden bg-white p-8 rounded-3xl shadow-xl border border-slate-100 flex flex-col items-center justify-center gap-6 hover:shadow-2xl hover:-translate-y-1 transition-all duration-300">
+              <label className="group relative cursor-pointer overflow-hidden bg-emerald-950 p-10 rounded-[2.5rem] shadow-xl flex flex-col items-center justify-center gap-8 hover:shadow-emerald-950/20 hover:-translate-y-2 transition-all duration-500">
                 <input type="file" accept="image/*" onChange={handleFileUpload} className="hidden" />
-                <div className="w-20 h-20 bg-blue-100 text-blue-600 rounded-full flex items-center justify-center text-3xl group-hover:scale-110 transition-transform">
-                  <i className="fas fa-upload"></i>
+                <div className="w-24 h-24 bg-white text-emerald-950 rounded-3xl flex items-center justify-center text-4xl shadow-2xl group-hover:scale-110 transition-transform duration-500">
+                  <i className="fas fa-cloud-upload"></i>
                 </div>
                 <div className="text-center">
-                  <h3 className="text-xl font-bold text-slate-800">Upload Image</h3>
-                  <p className="text-slate-400 text-sm mt-1">From your gallery</p>
+                  <h3 className="text-2xl font-extrabold text-white">Upload Gallery</h3>
+                  <p className="text-emerald-200/50 font-medium mt-2">Import from your photos</p>
                 </div>
-                <div className="absolute inset-0 bg-blue-600/5 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                <div className="absolute top-0 right-0 p-4 opacity-5">
+                  <i className="fas fa-images text-7xl text-white"></i>
+                </div>
               </label>
             </div>
 
-            <div className="pt-12">
-              <h4 className="text-center text-slate-400 uppercase tracking-widest text-xs font-bold mb-8">AI Diagnosis Features</h4>
+            <div className="pt-12 border-t border-slate-100">
+              <h4 className="text-center text-slate-400 uppercase tracking-widest text-[10px] font-bold mb-10">Trusted Botanical Intelligence</h4>
               <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
                 {[
-                  { icon: 'dna', label: 'Disease Code', color: 'text-indigo-500' },
-                  { icon: 'magnifying-glass', label: 'Detailed Reason', color: 'text-green-500' },
-                  { icon: 'kit-medical', label: 'Treatments', color: 'text-red-500' },
-                  { icon: 'book-open', label: 'History', color: 'text-amber-500' }
+                  { icon: 'virus-slash', label: 'Disease Coding', color: 'bg-emerald-50 text-emerald-600' },
+                  { icon: 'magnifying-glass-chart', label: 'Deep Analysis', color: 'bg-teal-50 text-teal-600' },
+                  { icon: 'vial-circle-check', label: 'Safe Treatments', color: 'bg-indigo-50 text-indigo-600' },
+                  { icon: 'book-medical', label: 'Plant Archive', color: 'bg-amber-50 text-amber-600' }
                 ].map((item, i) => (
-                  <div key={i} className="bg-white p-4 rounded-2xl border border-slate-100 flex items-center gap-3">
-                    <i className={`fas fa-${item.icon} ${item.color}`}></i>
-                    <span className="text-sm font-semibold text-slate-700">{item.label}</span>
+                  <div key={i} className="bg-white p-5 rounded-3xl border border-slate-100 flex items-center gap-4 card-hover">
+                    <div className={`${item.color} w-10 h-10 rounded-xl flex items-center justify-center text-lg`}>
+                      <i className={`fas fa-${item.icon}`}></i>
+                    </div>
+                    <span className="text-xs font-bold text-slate-700">{item.label}</span>
                   </div>
                 ))}
               </div>
@@ -152,15 +159,21 @@ const App: React.FC = () => {
         )}
 
         {view === 'scanning' && (
-          <div className="flex flex-col items-center justify-center min-h-[60vh] space-y-8">
-            <div className="relative w-72 h-72 rounded-3xl overflow-hidden shadow-2xl">
-              <img src={scannedImage!} className="w-full h-full object-cover grayscale" alt="Scanning" />
-              <div className="scanning-line"></div>
-              <div className="absolute inset-0 bg-green-500/10 animate-pulse"></div>
+          <div className="flex flex-col items-center justify-center min-h-[60vh] space-y-12 animate-fadeIn">
+            <div className="relative group">
+              <div className="absolute -inset-4 bg-emerald-500/20 rounded-[3rem] blur-2xl animate-pulse"></div>
+              <div className="relative w-80 h-80 rounded-[2.5rem] overflow-hidden shadow-2xl border-4 border-white">
+                <img src={scannedImage!} className="w-full h-full object-cover grayscale brightness-75" alt="Scanning" />
+                <div className="scanning-line"></div>
+                <div className="absolute inset-0 bg-emerald-950/20"></div>
+              </div>
             </div>
-            <div className="text-center space-y-2">
-              <h2 className="text-2xl font-bold text-slate-800">Consulting AI Botanist...</h2>
-              <p className="text-slate-500 animate-pulse">Analyzing symptoms, leaf structure, and pathogens</p>
+            <div className="text-center space-y-4">
+              <div className="flex items-center justify-center gap-3">
+                <div className="w-2 h-2 bg-emerald-500 rounded-full animate-ping"></div>
+                <h2 className="text-3xl font-extrabold text-emerald-950">AI Botanical Consultant</h2>
+              </div>
+              <p className="text-slate-500 font-medium max-w-xs mx-auto">Cross-referencing symptoms with 10,000+ plant pathology profiles...</p>
             </div>
           </div>
         )}
@@ -174,22 +187,40 @@ const App: React.FC = () => {
         )}
 
         {view === 'chat' && (
-          <div className="animate-fadeIn">
-            <h2 className="text-3xl font-extrabold text-slate-900 mb-8 text-center">AI Botanist Assistant</h2>
+          <div className="animate-fadeIn max-w-3xl mx-auto">
+             <div className="text-center mb-10">
+                <h2 className="text-4xl font-extrabold text-emerald-950 tracking-tight">Expert Consultation</h2>
+                <p className="text-slate-500 mt-2 font-medium">Chat with our AI botanist about any concerns.</p>
+             </div>
             <ChatAssistant />
           </div>
         )}
 
         {view === 'history' && (
-          <div className="max-w-4xl mx-auto space-y-8 animate-fadeIn">
-            <h2 className="text-3xl font-extrabold text-slate-900">Scan History</h2>
+          <div className="max-w-4xl mx-auto space-y-10 animate-fadeIn">
+            <div className="flex items-end justify-between">
+              <div>
+                <h2 className="text-4xl font-extrabold text-emerald-950 tracking-tight">Your Greenhouse</h2>
+                <p className="text-slate-500 font-medium mt-1">Previous diagnostics and health records</p>
+              </div>
+              <button 
+                onClick={() => setView('home')}
+                className="text-emerald-600 font-bold hover:underline underline-offset-4 flex items-center gap-2"
+              >
+                New Diagnosis <i className="fas fa-plus text-sm"></i>
+              </button>
+            </div>
+
             {scanHistory.length === 0 ? (
-              <div className="text-center py-20 bg-slate-100 rounded-3xl border-2 border-dashed border-slate-200">
-                <i className="fas fa-folder-open text-slate-300 text-5xl mb-4"></i>
-                <p className="text-slate-500">Your scan history will appear here.</p>
+              <div className="text-center py-24 bg-white rounded-[3rem] border-2 border-dashed border-slate-100 shadow-sm">
+                <div className="w-20 h-20 bg-slate-50 text-slate-200 rounded-3xl flex items-center justify-center text-4xl mx-auto mb-6">
+                  <i className="fas fa-folder-open"></i>
+                </div>
+                <h3 className="text-xl font-bold text-slate-800">Archive is empty</h3>
+                <p className="text-slate-400 mt-2">Start your first plant scan to see history here.</p>
               </div>
             ) : (
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 {scanHistory.map((item) => (
                   <div 
                     key={item.id}
@@ -198,59 +229,66 @@ const App: React.FC = () => {
                       setScannedImage(item.imageUrl);
                       setView('results');
                     }}
-                    className="flex bg-white p-3 rounded-2xl border border-slate-100 shadow-sm hover:shadow-md cursor-pointer transition items-center gap-4"
+                    className="flex bg-white p-5 rounded-[2rem] border border-slate-100 shadow-sm hover:shadow-xl cursor-pointer transition-all duration-300 group items-center gap-6"
                   >
-                    <img src={item.imageUrl} className="w-20 h-20 rounded-xl object-cover" alt="History" />
-                    <div className="flex-1 overflow-hidden">
-                      <h4 className="font-bold text-slate-800 truncate">{typeof item.analysis.diseaseName === 'string' ? item.analysis.diseaseName : 'Unknown Disease'}</h4>
-                      <p className="text-xs text-slate-400 truncate">{typeof item.analysis.plantName === 'string' ? item.analysis.plantName : 'Unknown Plant'} • {new Date(item.timestamp).toLocaleDateString()}</p>
-                      <span className="text-[10px] mt-1 inline-block px-2 py-0.5 bg-green-100 text-green-700 rounded-full font-bold">
-                        {typeof item.analysis.confidence === 'string' ? item.analysis.confidence : 'N/A'} Conf.
-                      </span>
+                    <div className="relative shrink-0">
+                      <img src={item.imageUrl} className="w-24 h-24 rounded-2xl object-cover shadow-md" alt="History" />
+                      <div className="absolute -top-2 -right-2 bg-emerald-500 text-white w-6 h-6 rounded-full flex items-center justify-center text-[10px]">
+                        <i className="fas fa-check"></i>
+                      </div>
+                    </div>
+                    <div className="flex-1 min-w-0">
+                      <h4 className="font-extrabold text-emerald-950 truncate text-lg">{String(item.analysis.diseaseName)}</h4>
+                      <p className="text-sm font-medium text-slate-400 mt-0.5">{String(item.analysis.plantName)} • {new Date(item.timestamp).toLocaleDateString()}</p>
+                      <div className="flex items-center gap-2 mt-3">
+                        <span className="text-[10px] px-2.5 py-1 bg-emerald-50 text-emerald-700 rounded-lg font-bold">
+                          {String(item.analysis.confidence)} Match
+                        </span>
+                        <span className="text-[10px] px-2.5 py-1 bg-slate-50 text-slate-400 rounded-lg font-bold">
+                          {String(item.analysis.diseaseCode)}
+                        </span>
+                      </div>
                     </div>
                   </div>
                 ))}
               </div>
             )}
-            <button 
-              onClick={() => setView('home')}
-              className="w-full py-4 text-slate-500 font-bold hover:text-green-600 transition"
-            >
-              Back to Home
-            </button>
           </div>
         )}
       </main>
 
-      {/* Camera Modal */}
+      {/* Floating Bottom Navigation */}
+      <div className="fixed bottom-8 left-1/2 -translate-x-1/2 w-full max-w-sm px-4 z-50">
+        <div className="glass rounded-[2.5rem] p-3 flex items-center justify-between border-emerald-100 shadow-2xl">
+          <button 
+            onClick={() => setView('home')}
+            className={`w-14 h-14 rounded-3xl flex items-center justify-center transition-all ${view === 'home' ? 'bg-emerald-950 text-white shadow-lg' : 'text-slate-400 hover:text-emerald-600'}`}
+          >
+            <i className="fas fa-house-chimney text-xl"></i>
+          </button>
+          
+          <button 
+            onClick={() => setIsCameraOpen(true)}
+            className="w-16 h-16 bg-emerald-600 text-white rounded-[2rem] flex items-center justify-center shadow-xl shadow-emerald-600/30 transform -translate-y-6 border-4 border-white transition-all hover:scale-110 active:scale-90"
+          >
+            <i className="fas fa-camera text-2xl"></i>
+          </button>
+          
+          <button 
+            onClick={() => setView('history')}
+            className={`w-14 h-14 rounded-3xl flex items-center justify-center transition-all ${view === 'history' ? 'bg-emerald-950 text-white shadow-lg' : 'text-slate-400 hover:text-emerald-600'}`}
+          >
+            <i className="fas fa-leaf text-xl"></i>
+          </button>
+        </div>
+      </div>
+
       {isCameraOpen && (
         <Camera 
           onCapture={handleCapture} 
           onClose={() => setIsCameraOpen(false)} 
         />
       )}
-
-      {/* Bottom Navigation for Mobile */}
-      <div className="fixed bottom-6 left-1/2 -translate-x-1/2 w-[90%] max-w-sm glass rounded-full shadow-2xl p-2 flex items-center justify-around md:hidden z-50">
-        <button 
-          onClick={() => setView('home')}
-          className={`w-12 h-12 rounded-full flex items-center justify-center transition ${view === 'home' ? 'bg-green-600 text-white shadow-lg' : 'text-slate-400'}`}
-        >
-          <i className="fas fa-home"></i>
-        </button>
-        <button 
-          onClick={() => setIsCameraOpen(true)}
-          className="w-14 h-14 bg-green-600 text-white rounded-full flex items-center justify-center shadow-lg transform -translate-y-2 border-4 border-white"
-        >
-          <i className="fas fa-camera text-xl"></i>
-        </button>
-        <button 
-          onClick={() => setView('chat')}
-          className={`w-12 h-12 rounded-full flex items-center justify-center transition ${view === 'chat' ? 'bg-green-600 text-white shadow-lg' : 'text-slate-400'}`}
-        >
-          <i className="fas fa-comment-dots"></i>
-        </button>
-      </div>
     </div>
   );
 };

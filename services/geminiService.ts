@@ -2,25 +2,22 @@
 import { GoogleGenAI, Type } from "@google/genai";
 import { DiseaseAnalysis } from "../types";
 
-const API_KEY = process.env.API_KEY || "";
+// Safety check for API Key access
+const getApiKey = () => {
+  return (window as any).process?.env?.API_KEY || process.env.API_KEY || "";
+};
 
 export const analyzePlantImage = async (base64Image: string): Promise<DiseaseAnalysis> => {
-  if (!API_KEY) {
-    throw new Error("API Key is missing. Please check your environment configuration.");
+  const key = getApiKey();
+  if (!key) {
+    throw new Error("System configuration incomplete (API Key missing).");
   }
 
-  const ai = new GoogleGenAI({ apiKey: API_KEY });
+  const ai = new GoogleGenAI({ apiKey: key });
   
-  const prompt = `Analyze this leaf or plant image. Identify if there's a disease, nutrient deficiency, or pest. 
-  If the plant is healthy, clearly state "Healthy" as the disease name.
-  Provide a professional diagnosis including:
-  1. Disease Name
-  2. A unique Disease Code (e.g., PL-001)
-  3. Reason/Cause of disease
-  4. Solutions (Organic, Chemical, Prevention)
-  5. Historical Context of the disease/pathogen.
-  
-  Strictly return valid JSON.`;
+  const prompt = `Analyze this leaf image. If healthy, name it "Healthy". 
+  Otherwise, provide the disease name, code, reason, solution (organic, chemical, prevention), and history.
+  Return valid JSON only.`;
 
   try {
     const response = await ai.models.generateContent({
@@ -62,31 +59,30 @@ export const analyzePlantImage = async (base64Image: string): Promise<DiseaseAna
       },
     });
 
-    if (!response.text) {
-      throw new Error("Received empty response from AI model.");
-    }
-
+    if (!response.text) throw new Error("Empty AI response");
     return JSON.parse(response.text) as DiseaseAnalysis;
   } catch (error) {
-    console.error("Gemini Analysis Error:", error);
+    console.error("Diagnosis failed:", error);
     throw error;
   }
 };
 
 export const chatWithBotanist = async (history: { role: string; parts: { text: string }[] }[], newMessage: string) => {
+  const key = getApiKey();
+  if (!key) return "System key not found.";
+
   try {
-    const ai = new GoogleGenAI({ apiKey: API_KEY });
+    const ai = new GoogleGenAI({ apiKey: key });
     const chat = ai.chats.create({
       model: 'gemini-3-flash-preview',
       config: {
-        systemInstruction: 'You are an expert Botanist and Plant Pathologist. Help the user diagnose and treat their plant problems. Be concise, scientific, and helpful. If you previously diagnosed a disease for them, use that context.',
+        systemInstruction: 'You are an expert Botanist. Help diagnose plant diseases based on history and provide advice.',
       },
     });
 
     const response = await chat.sendMessage({ message: newMessage });
-    return response.text || "I'm sorry, I couldn't generate a response.";
+    return response.text || "No response received.";
   } catch (error) {
-    console.error("Botanist Chat Error:", error);
-    return "The botanist is currently unavailable due to a network error. Please try again in a moment.";
+    return "The botanist is busy tending to the greenhouse. Please try again soon.";
   }
 };
